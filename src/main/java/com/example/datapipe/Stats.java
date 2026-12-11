@@ -27,6 +27,15 @@ final class Stats {
         return lastTime.get();
     }
 
+    long ratePerSecond(long elapsedMillis) {
+        return (count.get() * 1000L) / elapsedMillis;
+    }
+
+    String tagJson(String tag) {
+        String prefix = "{\"tag\":\"" + tag.trim() + "\",";
+        return prefix + "\"total\":" + count.get() + "}";
+    }
+
     String toJson(String role) {
         DataItem item = lastItem();
         StringBuilder json = new StringBuilder();
