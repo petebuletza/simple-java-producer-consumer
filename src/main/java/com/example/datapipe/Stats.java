@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
+// Throwaway change to verify R7 non-target reviewer skip.
 final class Stats {
     private final AtomicLong count = new AtomicLong();
     private final AtomicReference<DataItem> lastItem = new AtomicReference<>();
