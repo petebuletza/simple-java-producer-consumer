@@ -28,12 +28,23 @@ final class Stats {
     }
 
     long ratePerSecond(long elapsedMillis) {
-        return (count.get() * 1000L) / elapsedMillis;
+        long c = count.get();
+        if (elapsedMillis <= 0L || c <= 0L) {
+            return 0L;
+        }
+        if (c <= Long.MAX_VALUE / 1000L) {
+            return (c * 1000L) / elapsedMillis;
+        }
+        return Math.round((c / (double) elapsedMillis) * 1000.0);
     }
 
     String tagJson(String tag) {
         String prefix = "{\"tag\":\"" + tag.trim() + "\",";
         return prefix + "\"total\":" + count.get() + "}";
+    }
+
+    boolean hasLastPayload(String expected) {
+        return lastItem.get().payload() == expected;
     }
 
     String toJson(String role) {
